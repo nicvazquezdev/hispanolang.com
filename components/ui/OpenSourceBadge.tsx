@@ -1,11 +1,11 @@
-import GitHubIcon from "@/components/ui/GitHubIcon";
+import GitHubIcon from '@/components/ui/GitHubIcon';
 
 interface OpenSourceBadgeProps {
   className?: string;
 }
 
 export default function OpenSourceBadge({
-  className = "",
+  className = '',
 }: OpenSourceBadgeProps) {
   return (
     <a
@@ -23,6 +23,7 @@ export default function OpenSourceBadge({
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
+        aria-hidden="true"
       >
         <path
           strokeLinecap="round"

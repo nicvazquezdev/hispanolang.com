@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 interface NavSection {
   id: string;
@@ -13,7 +13,10 @@ interface DocNavLinksProps {
   activeSection: string;
 }
 
-export default function DocNavLinks({ sections, activeSection }: DocNavLinksProps) {
+export default function DocNavLinks({
+  sections,
+  activeSection,
+}: DocNavLinksProps) {
   const router = useRouter();
 
   return (
@@ -23,15 +26,18 @@ export default function DocNavLinks({ sections, activeSection }: DocNavLinksProp
         <div className="p-4">
           <h3 className="text-lg font-bold text-slate-100 mb-4">Contenido</h3>
         </div>
-        <nav className="space-y-2 overflow-y-auto max-h-[calc(100vh-14rem)] px-4 pb-4">
+        <nav
+          aria-label="Tabla de contenidos"
+          className="space-y-2 overflow-y-auto max-h-[calc(100vh-14rem)] px-4 pb-4"
+        >
           {sections.map((section) => (
             <Link
               key={section.id}
               href={`/documentacion/${section.id}`}
               className={`block w-full text-left px-4 py-2 rounded-lg transition-colors ${
                 activeSection === section.id
-                  ? "bg-purple-600 text-white"
-                  : "text-slate-300 hover:bg-slate-700"
+                  ? 'bg-purple-600 text-white'
+                  : 'text-slate-300 hover:bg-slate-700'
               }`}
             >
               {section.title}
@@ -48,6 +54,7 @@ export default function DocNavLinks({ sections, activeSection }: DocNavLinksProp
             router.push(`/documentacion/${e.target.value}`);
           }}
           className="w-full bg-slate-700 text-slate-100 rounded-lg px-4 py-2 border border-slate-600"
+          aria-label="Seleccionar sección de documentación"
         >
           {sections.map((section) => (
             <option key={section.id} value={section.id}>

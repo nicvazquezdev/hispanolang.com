@@ -136,14 +136,23 @@ export default function CodeEditor({
 
       {/* Validation feedback */}
       {showValidation && validationResult && (
-        <div className={`p-4 rounded-lg border ${
-          validationResult.isValid
-            ? 'bg-green-900/30 border-green-700/50'
-            : 'bg-red-900/30 border-red-700/50'
-        }`}>
-          <div className={`flex items-center gap-2 ${validationResult.failed.length > 0 ? 'mb-2' : ''}`}>
-            <span className="text-lg">{validationResult.isValid ? '✅' : '❌'}</span>
-            <span className={`font-medium ${validationResult.isValid ? 'text-green-300' : 'text-red-300'}`}>
+        <div
+          role="alert"
+          className={`p-4 rounded-lg border ${
+            validationResult.isValid
+              ? 'bg-green-900/30 border-green-700/50'
+              : 'bg-red-900/30 border-red-700/50'
+          }`}
+        >
+          <div
+            className={`flex items-center gap-2 ${validationResult.failed.length > 0 ? 'mb-2' : ''}`}
+          >
+            <span className="text-lg">
+              {validationResult.isValid ? '✅' : '❌'}
+            </span>
+            <span
+              className={`font-medium ${validationResult.isValid ? 'text-green-300' : 'text-red-300'}`}
+            >
               {validationResult.isValid ? '¡Correcto!' : 'Intenta de nuevo'}
             </span>
           </div>

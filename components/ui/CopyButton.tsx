@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
 interface CopyButtonProps {
   text: string;
   className?: string;
 }
 
-export default function CopyButton({ text, className = "" }: CopyButtonProps) {
+export default function CopyButton({ text, className = '' }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -20,7 +20,7 @@ export default function CopyButton({ text, className = "" }: CopyButtonProps) {
     <button
       onClick={handleCopy}
       className={`p-2 rounded-md bg-slate-700/50 hover:bg-slate-600/50 text-slate-400 hover:text-slate-200 transition-all ${className}`}
-      title="Copiar código"
+      aria-label={copied ? 'Código copiado' : 'Copiar código'}
     >
       {copied ? (
         <svg
@@ -33,6 +33,7 @@ export default function CopyButton({ text, className = "" }: CopyButtonProps) {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
         >
           <polyline points="20 6 9 17 4 12" />
         </svg>
@@ -47,6 +48,7 @@ export default function CopyButton({ text, className = "" }: CopyButtonProps) {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
         >
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />

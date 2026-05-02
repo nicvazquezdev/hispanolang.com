@@ -1,4 +1,4 @@
-import CodeSnippets from "./CodeSnippets";
+import CodeSnippets from './CodeSnippets';
 
 interface DesktopSnippetsSidebarProps {
   isCollapsed: boolean;
@@ -16,7 +16,7 @@ export default function DesktopSnippetsSidebar({
       {/* Sidebar */}
       <div
         className={`hidden lg:block flex-shrink-0 transition-all duration-300 ease-in-out overflow-hidden ${
-          isCollapsed ? "w-0" : "w-80 mr-4"
+          isCollapsed ? 'w-0' : 'w-80 mr-4'
         }`}
       >
         <div className="h-[calc(100vh-280px)] min-h-[500px] w-80">
@@ -33,13 +33,14 @@ export default function DesktopSnippetsSidebar({
         <button
           onClick={onToggleCollapse}
           className="hidden lg:flex items-center justify-center w-10 h-20 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 hover:border-purple-500 transition-all shadow-sm mr-4"
-          title="Mostrar ejemplos"
+          aria-label="Mostrar panel de ejemplos"
         >
           <svg
             className="w-4 h-4 text-slate-300"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"

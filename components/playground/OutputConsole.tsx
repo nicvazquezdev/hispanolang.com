@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useRef } from "react";
-import { FiTrash2 } from "react-icons/fi";
+import { useState, useEffect, useRef } from 'react';
+import { FiTrash2 } from 'react-icons/fi';
 
 interface OutputConsoleProps {
   output: string;
@@ -35,10 +35,10 @@ export default function OutputConsole({
   };
 
   const formatTime = (date: Date) => {
-    return date.toLocaleTimeString("es-ES", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
+    return date.toLocaleTimeString('es-ES', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
     });
   };
 
@@ -49,15 +49,15 @@ export default function OutputConsole({
         <div className="flex items-center space-x-2">
           <span className="text-[#cccccc] font-semibold text-sm">Consola</span>
           <span className="text-xs text-[#858585]">
-            {history.length} ejecucion{history.length !== 1 ? "es" : ""}
+            {history.length} ejecucion{history.length !== 1 ? 'es' : ''}
           </span>
         </div>
         <button
           onClick={handleClearHistory}
           className="flex items-center space-x-1 px-2 py-1 text-xs text-[#cccccc] hover:text-white hover:bg-[#2d2d30] rounded transition-colors"
-          title="Limpiar historial"
+          aria-label="Limpiar historial de consola"
         >
-          <FiTrash2 className="w-3 h-3" />
+          <FiTrash2 className="w-3 h-3" aria-hidden="true" />
           <span>Limpiar</span>
         </button>
       </div>
@@ -67,6 +67,9 @@ export default function OutputConsole({
         ref={consoleRef}
         className="flex-1 p-3 overflow-y-auto bg-[#0b111f] font-mono text-xs"
         style={{ fontVariantLigatures: 'none' }}
+        aria-live="polite"
+        aria-label="Salida del programa"
+        role="log"
       >
         {history.length === 0 && !output ? (
           <div className="text-[#858585] text-sm">

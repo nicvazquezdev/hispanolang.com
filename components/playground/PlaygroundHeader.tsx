@@ -1,4 +1,4 @@
-import { FiShare2, FiDownload, FiMenu } from "react-icons/fi";
+import { FiShare2, FiDownload, FiMenu } from 'react-icons/fi';
 
 interface PlaygroundHeaderProps {
   onShare: () => void;
@@ -45,14 +45,16 @@ export default function PlaygroundHeader({
         <button
           onClick={onShare}
           className="flex items-center justify-center w-9 h-9 text-sm bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition-colors"
+          aria-label="Compartir código"
         >
-          <FiShare2 className="w-4 h-4 text-slate-300" />
+          <FiShare2 className="w-4 h-4 text-slate-300" aria-hidden="true" />
         </button>
         <button
           onClick={onDownload}
           className="flex items-center justify-center w-9 h-9 text-sm bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition-colors"
+          aria-label="Descargar código"
         >
-          <FiDownload className="w-4 h-4 text-slate-300" />
+          <FiDownload className="w-4 h-4 text-slate-300" aria-hidden="true" />
         </button>
       </div>
     </div>

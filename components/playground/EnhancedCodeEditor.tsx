@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-import { FiTrash2 } from "react-icons/fi";
-import { highlightLine } from "@/lib/syntax";
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { FiTrash2 } from 'react-icons/fi';
+import { highlightLine } from '@/lib/syntax';
 
 interface EnhancedCodeEditorProps {
   code: string;
@@ -43,12 +43,14 @@ export default function EnhancedCodeEditor({
   const lineNumbersRef = useRef<HTMLDivElement>(null);
   const highlightRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
-  const [lineHeights, setLineHeights] = useState<LineHeight[]>([{ lineNumber: 1, height: 24 }]);
+  const [lineHeights, setLineHeights] = useState<LineHeight[]>([
+    { lineNumber: 1, height: 24 },
+  ]);
   const [currentLine, setCurrentLine] = useState<number>(0);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [scrollTop, setScrollTop] = useState<number>(0);
 
-  const lines = useMemo(() => code.split("\n"), [code]);
+  const lines = useMemo(() => code.split('\n'), [code]);
 
   const measureLineHeights = useCallback(() => {
     if (!measureRef.current || !textareaRef.current) return;
@@ -101,24 +103,27 @@ export default function EnhancedCodeEditor({
   const updateCurrentLine = () => {
     if (textareaRef.current) {
       const cursorPosition = textareaRef.current.selectionStart;
-      const textBeforeCursor = textareaRef.current.value.substring(0, cursorPosition);
-      const lineNumber = textBeforeCursor.split("\n").length;
+      const textBeforeCursor = textareaRef.current.value.substring(
+        0,
+        cursorPosition
+      );
+      const lineNumber = textBeforeCursor.split('\n').length;
       setCurrentLine(lineNumber);
     }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       onRun();
     }
 
-    if (e.key === "Tab") {
+    if (e.key === 'Tab') {
       e.preventDefault();
       const target = e.target as HTMLTextAreaElement;
       const start = target.selectionStart;
       const end = target.selectionEnd;
-      const newCode = code.substring(0, start) + "    " + code.substring(end);
+      const newCode = code.substring(0, start) + '    ' + code.substring(end);
       onChange(newCode);
 
       setTimeout(() => {
@@ -128,7 +133,7 @@ export default function EnhancedCodeEditor({
   };
 
   const handleClear = () => {
-    onChange("");
+    onChange('');
   };
 
   return (
@@ -161,9 +166,9 @@ export default function EnhancedCodeEditor({
             <button
               onClick={handleClear}
               className="flex items-center space-x-1 px-2 py-1 text-xs text-slate-300 hover:text-slate-100 hover:bg-slate-700 rounded transition-colors"
-              title="Limpiar editor"
+              aria-label="Limpiar editor"
             >
-              <FiTrash2 className="w-3 h-3" />
+              <FiTrash2 className="w-3 h-3" aria-hidden="true" />
               <span>Limpiar</span>
             </button>
             <button
@@ -171,7 +176,7 @@ export default function EnhancedCodeEditor({
               disabled={isRunning}
               className="px-3 py-1 text-xs font-medium bg-purple-600 hover:bg-purple-700 disabled:bg-slate-600 text-white rounded transition-colors"
             >
-              {isRunning ? "Ejecutando..." : "▶ Ejecutar"}
+              {isRunning ? 'Ejecutando...' : '▶ Ejecutar'}
             </button>
           </div>
         </div>
@@ -188,8 +193,8 @@ export default function EnhancedCodeEditor({
                 key={lineNumber}
                 className={`flex items-start justify-center w-full px-1 ${
                   isFocused && lineNumber === currentLine
-                    ? "text-[#c586c0] font-semibold"
-                    : "text-[#858585]"
+                    ? 'text-[#c586c0] font-semibold'
+                    : 'text-[#858585]'
                 }`}
                 style={{ height: `${height}px`, lineHeight: '24px' }}
               >
@@ -246,6 +251,7 @@ export default function EnhancedCodeEditor({
                 color: 'transparent',
                 caretColor: 'white',
               }}
+              aria-label="Editor de código HispanoLang"
               placeholder="Escribe tu código aquí..."
               spellCheck={false}
             />
@@ -254,7 +260,9 @@ export default function EnhancedCodeEditor({
 
         {/* Footer */}
         <div className="bg-[#0b111f] px-4 py-2 border-t border-[#3e3e42] text-xs text-[#858585] flex items-center justify-between flex-shrink-0">
-          <span className="hidden md:block">Cmd/Ctrl + Enter para ejecutar</span>
+          <span className="hidden md:block">
+            Cmd/Ctrl + Enter para ejecutar
+          </span>
           <span className="text-slate-500">{code.length} caracteres</span>
         </div>
       </div>

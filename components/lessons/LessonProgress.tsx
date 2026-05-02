@@ -21,7 +21,14 @@ export default function LessonProgress({
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full bg-slate-700 rounded-full h-3 mb-4">
+      <div
+        className="w-full bg-slate-700 rounded-full h-3 mb-4"
+        role="progressbar"
+        aria-valuenow={Math.round(progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`Progreso: paso ${currentStep} de ${totalSteps}`}
+      >
         <div
           className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-500 ease-out"
           style={{ width: `${progress}%` }}
@@ -35,13 +42,13 @@ export default function LessonProgress({
             key={index}
             className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300 ${
               index < currentStep
-                ? "bg-green-500 text-white"
+                ? 'bg-green-500 text-white'
                 : index === currentStep - 1
-                ? "bg-blue-500 text-white"
-                : "bg-slate-700 text-slate-400"
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-slate-700 text-slate-400'
             }`}
           >
-            {index < currentStep ? "✓" : index + 1}
+            {index < currentStep ? '✓' : index + 1}
           </div>
         ))}
       </div>

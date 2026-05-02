@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import Section from "@/components/ui/Section";
-import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
-import FormattedText from "@/components/ui/FormattedText";
-import CodeEditor from "@/components/lessons/CodeEditor";
-import LessonProgress from "@/components/lessons/LessonProgress";
-import LessonsSidebar from "@/components/lessons/LessonsSidebar";
-import CodeBlock from "@/components/ui/CodeBlock";
-import { useSpeech } from "@/hooks/useSpeech";
-import { LessonStep, LessonNav } from "@/lib/lessons/types";
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import Section from '@/components/ui/Section';
+import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+import FormattedText from '@/components/ui/FormattedText';
+import CodeEditor from '@/components/lessons/CodeEditor';
+import LessonProgress from '@/components/lessons/LessonProgress';
+import LessonsSidebar from '@/components/lessons/LessonsSidebar';
+import CodeBlock from '@/components/ui/CodeBlock';
+import { useSpeech } from '@/hooks/useSpeech';
+import { LessonStep, LessonNav } from '@/lib/lessons/types';
 
 interface LessonPageProps {
   badge: { emoji: string; text: string };
@@ -94,7 +94,7 @@ export default function LessonPage({
         onClose={() => setSidebarOpen(false)}
       />
 
-      <main className="relative z-10 pt-20">
+      <main id="main-content" className="relative z-10 pt-20">
         <Section
           background="light"
           badge={badge}
@@ -124,10 +124,10 @@ export default function LessonPage({
                       className="flex items-center gap-2 px-3 py-2 bg-slate-700/50 hover:bg-slate-600/50 border border-slate-600 rounded-lg text-slate-300 hover:text-slate-100 text-sm transition-colors"
                       title={
                         isSpeaking && !isPaused
-                          ? "Pausar"
+                          ? 'Pausar'
                           : isPaused
-                          ? "Continuar"
-                          : "Escuchar lección"
+                            ? 'Continuar'
+                            : 'Escuchar lección'
                       }
                     >
                       {isSpeaking && !isPaused ? (
@@ -149,10 +149,10 @@ export default function LessonPage({
                       )}
                       <span className="hidden sm:inline">
                         {isSpeaking && !isPaused
-                          ? "Pausar"
+                          ? 'Pausar'
                           : isPaused
-                          ? "Continuar"
-                          : "Escuchar"}
+                            ? 'Continuar'
+                            : 'Escuchar'}
                       </span>
                     </button>
                     {isSpeaking && (
@@ -196,11 +196,11 @@ export default function LessonPage({
               {currentStepData.summary && (
                 <div className="bg-green-900/30 border border-green-700/50 rounded-lg p-4">
                   <h4 className="font-semibold text-green-300 mb-2">
-                    {currentStepData.summary.split("\n")[0]}
+                    {currentStepData.summary.split('\n')[0]}
                   </h4>
                   <div className="text-green-400 text-sm">
                     {currentStepData.summary
-                      .split("\n")
+                      .split('\n')
                       .slice(1)
                       .map((line, index) => (
                         <p key={index} className="mb-1">
@@ -284,7 +284,7 @@ export default function LessonPage({
               ) : (
                 <Button
                   variant="primary"
-                  onClick={() => router.push("/lecciones")}
+                  onClick={() => router.push('/lecciones')}
                 >
                   Finalizar ✓
                 </Button>
@@ -300,12 +300,14 @@ export default function LessonPage({
       <button
         onClick={() => setSidebarOpen(true)}
         className="fixed bottom-6 right-6 z-30 flex items-center gap-2 px-3 py-2 bg-slate-800/90 hover:bg-slate-700 border border-slate-600 rounded-lg text-slate-400 hover:text-slate-200 text-sm transition-colors backdrop-blur-sm"
+        aria-label="Abrir menú de lecciones"
       >
         <svg
           className="w-4 h-4"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"

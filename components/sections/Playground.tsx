@@ -1,25 +1,25 @@
-"use client";
+'use client';
 
-import { useState, useRef } from "react";
-import Link from "next/link";
-import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import Section from "@/components/ui/Section";
-import EnhancedCodeEditor from "../playground/EnhancedCodeEditor";
-import OutputConsole from "../playground/OutputConsole";
+import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import Section from '@/components/ui/Section';
+import Link from 'next/link';
+import { useRef, useState } from 'react';
+import EnhancedCodeEditor from '../playground/EnhancedCodeEditor';
+import OutputConsole from '../playground/OutputConsole';
 
 export default function Playground() {
   const [code, setCode] = useState(`// Mi primer hola mundo
 variable lenguaje = "HispanoLang"
 mostrar "Hola " + lenguaje + "! 👋"`);
 
-  const [output, setOutput] = useState("");
+  const [output, setOutput] = useState('');
   const [isRunning, setIsRunning] = useState(false);
   const playgroundRef = useRef<HTMLDivElement>(null);
 
   const handleExampleClick = (exampleCode: string) => {
     setCode(exampleCode);
-    setOutput("");
+    setOutput('');
     // Scroll hacia el inicio de la sección solo en mobile
     if (window.innerWidth < 1024 && playgroundRef.current) {
       const elementPosition = playgroundRef.current.getBoundingClientRect().top;
@@ -27,20 +27,20 @@ mostrar "Hola " + lenguaje + "! 👋"`);
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior: 'smooth',
       });
     }
   };
 
   const runCode = async () => {
     setIsRunning(true);
-    setOutput("Ejecutando...");
+    setOutput('Ejecutando...');
 
     try {
-      const response = await fetch("/api/execute", {
-        method: "POST",
+      const response = await fetch('/api/execute', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({ code }),
       });
@@ -49,14 +49,14 @@ mostrar "Hola " + lenguaje + "! 👋"`);
 
       if (result.success) {
         // Si la ejecución fue exitosa, mostrar el output
-        const output = result.output.join("\n");
-        setOutput(output || "Código ejecutado exitosamente");
+        const output = result.output.join('\n');
+        setOutput(output || 'Código ejecutado exitosamente');
       } else {
         // Si hubo un error, mostrar el mensaje de error
         setOutput(result.error);
       }
     } catch (error) {
-      setOutput(error instanceof Error ? error.message : "Error desconocido");
+      setOutput(error instanceof Error ? error.message : 'Error desconocido');
     } finally {
       setIsRunning(false);
     }
@@ -98,6 +98,29 @@ mostrar "Hola " + lenguaje + "! 👋"`);
             variant="interactive"
             padding="sm"
             className="cursor-pointer text-center p-4 sm:p-6"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleExampleClick(`// Información personal
+variable nombre = "Ana García"
+variable edad = 25
+variable ciudad = "Madrid"
+variable profesion = "Desarrolladora"
+
+mostrar "=== Mi Tarjeta Personal ==="
+mostrar "Nombre: " + nombre
+mostrar "Edad: " + edad + " años"
+mostrar "Ciudad: " + ciudad
+mostrar "Profesión: " + profesion
+
+// Calcular año de nacimiento
+variable anioActual = 2025
+variable anioNacimiento = anioActual - edad
+mostrar "Año de nacimiento: " + anioNacimiento`);
+              }
+            }}
             onClick={() =>
               handleExampleClick(`// Información personal
 variable nombre = "Ana García"
@@ -130,6 +153,23 @@ mostrar "Año de nacimiento: " + anioNacimiento`)
             variant="interactive"
             padding="sm"
             className="cursor-pointer text-center p-4 sm:p-6"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleExampleClick(`// Calculadora con múltiples operaciones
+variable a = 15
+variable b = 5
+
+mostrar "Número 1: " + a
+mostrar "Número 2: " + b
+mostrar "Suma: " + (a + b)
+mostrar "Resta: " + (a - b)
+mostrar "Multiplicación: " + (a * b)
+mostrar "División: " + (a / b)`);
+              }
+            }}
             onClick={() =>
               handleExampleClick(`// Calculadora con múltiples operaciones
 variable a = 15
@@ -156,6 +196,27 @@ mostrar "División: " + (a / b)`)
             variant="interactive"
             padding="sm"
             className="cursor-pointer text-center p-4 sm:p-6"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleExampleClick(`// Condicionales: mayor de edad
+variable nombre = "Carlos"
+variable edad = 20
+
+mostrar "Nombre: " + nombre
+mostrar "Edad: " + edad
+
+si edad >= 18 {
+    mostrar nombre + " es mayor de edad"
+    mostrar "Puede votar"
+} sino {
+    mostrar nombre + " es menor de edad"
+    mostrar "No puede votar todavía"
+}`);
+              }
+            }}
             onClick={() =>
               handleExampleClick(`// Condicionales: mayor de edad
 variable nombre = "Carlos"

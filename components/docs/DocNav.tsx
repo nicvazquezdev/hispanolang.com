@@ -1,5 +1,5 @@
-import Card from "@/components/ui/Card";
-import DocNavMobile from "./DocNavMobile";
+import Card from '@/components/ui/Card';
+import DocNavMobile from './DocNavMobile';
 
 interface NavSection {
   id: string;
@@ -24,15 +24,18 @@ export default function DocNav({
         <div className="p-4">
           <h3 className="text-lg font-bold text-slate-100 mb-4">Contenido</h3>
         </div>
-        <nav className="space-y-2 overflow-y-auto max-h-[calc(100vh-14rem)] px-4 pb-4">
+        <nav
+          aria-label="Tabla de contenidos"
+          className="space-y-2 overflow-y-auto max-h-[calc(100vh-14rem)] px-4 pb-4"
+        >
           {sections.map((section) => (
             <button
               key={section.id}
               onClick={() => onSectionChange(section.id)}
               className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${
                 activeSection === section.id
-                  ? "bg-purple-600 text-white"
-                  : "text-slate-300 hover:bg-slate-700"
+                  ? 'bg-purple-600 text-white'
+                  : 'text-slate-300 hover:bg-slate-700'
               }`}
             >
               {section.title}

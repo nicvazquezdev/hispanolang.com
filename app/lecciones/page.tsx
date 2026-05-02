@@ -1,8 +1,8 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import LessonCard from "@/components/lessons/LessonCard";
-import Section from "@/components/ui/Section";
-import { lessons } from "@/lib/lessons";
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import LessonCard from '@/components/lessons/LessonCard';
+import Section from '@/components/ui/Section';
+import { lessons } from '@/lib/lessons';
 
 export default function LeccionesPage() {
   return (
@@ -16,7 +16,7 @@ export default function LeccionesPage() {
 
       <Header />
 
-      <main className="relative z-10 pt-20">
+      <main id="main-content" className="relative z-10 pt-20">
         <Section
           background="light"
           title="Lecciones Interactivas de"
