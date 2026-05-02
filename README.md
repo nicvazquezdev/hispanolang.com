@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hispanolang
 
-## Getting Started
+Plataforma educativa para aprender a programar en español.
 
-First, run the development server:
+## Descripción
+
+Hispanolang es una plataforma web interactiva diseñada para enseñar programación utilizando el lenguaje de programación HispanoLang. El proyecto ofrece lecciones estructuradas, un entorno de código en vivo y una experiencia de aprendizaje inmersiva completamente en español.
+
+## Características
+
+- **Lecciones interactivas**: Contenido educativo organizado por temas con ejercicios prácticos
+- **Playground en vivo**: Entorno de ejecución de código integrado en el navegador
+- **Editor de código**: Editor SyntaxHighlighting con autocompletado y validación
+- **Progreso del estudiante**: Seguimiento del avance en las lecciones
+- **Contenido MDX**: Lecciones escritas en Markdown con componentes interactivos
+
+## Tecnologías
+
+- **Framework**: Next.js 15 (App Router, Turbopack)
+- **UI**: React 19, Tailwind CSS 4
+- **Contenido**: MDX, gray-matter, next-mdx-remote
+- **Lenguaje**: TypeScript
+- **Ejecución**: hispano-lang (npm)
+
+## Requisitos
+
+- Node.js 18+
+- npm 9+
+
+## Instalación
+
+```bash
+npm install
+```
+
+## Desarrollo
+
+Inicia el servidor de desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build de producción:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Iniciar en producción:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Validación
 
-## Deploy on Vercel
+Ejecutar linter:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura del proyecto
+
+```
+├── app/                    # Páginas Next.js (App Router)
+├── components/            # Componentes React
+│   ├── ui/                # Componentes de interfaz
+│   ├── lessons/           # Componentes de lecciones
+│   ├── playground/        # Componentes del playground
+│   ├── mdx/               # Componentes MDX
+│   └── code/              # Resaltado de sintaxis
+├── lib/
+│   ├── content/           # Contenido de lecciones (MDX)
+│   ├── lessons/           # Utilidades de lecciones
+│   ├── syntax/            # Resaltado de sintaxis
+│   └── validation/        # Validación de código
+└── public/                # Recursos estáticos
+```
