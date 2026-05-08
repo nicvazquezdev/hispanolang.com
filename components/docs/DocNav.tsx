@@ -1,4 +1,3 @@
-import Card from "@/components/ui/Card";
 import DocNavMobile from "./DocNavMobile";
 
 interface NavSection {
